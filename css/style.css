@@ -104,6 +104,7 @@ th, td {
     padding: 15px;
     text-align: left;
     border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
 }
 
 th {
@@ -133,7 +134,6 @@ tbody tr:last-child td {
 
 /* Actions */
 .actions {
-    display: flex;
     gap: 8px;
 }
 
@@ -207,6 +207,16 @@ tbody tr:last-child td {
 
 .modal-close:hover {
     color: #64748b;
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body p {
+    margin-bottom: 20px;
+    color: #475569;
 }
 
 /* Form */
@@ -308,6 +318,86 @@ input[type="file"] {
 
 .toast.error {
     background: #ef4444;
+}
+
+/* Clickable elements */
+.clickable {
+    cursor: pointer;
+}
+
+.clickable:hover {
+    opacity: 0.8;
+}
+
+td.clickable-title {
+    cursor: pointer;
+    color: #4361ee;
+}
+
+td.clickable-title:hover {
+    text-decoration: underline;
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: white;
+    cursor: pointer;
+    z-index: 2001;
+}
+
+.lightbox-close:hover {
+    color: #ccc;
+}
+
+.lightbox-content {
+    text-align: center;
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.lightbox-info {
+    margin-top: 20px;
+    color: white;
+}
+
+.lightbox-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.lightbox-info p {
+    font-size: 0.95rem;
+    color: #aaa;
 }
 
 /* Responsive */

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Image Gallery</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?<?php echo time(); ?>">
 </head>
 <body>
     <div class="container">
@@ -76,10 +76,24 @@
                 <h2>Confirm Delete</h2>
                 <button class="modal-close">&times;</button>
             </div>
-            <p>Are you sure you want to delete this image?</p>
-            <div class="form-actions">
-                <button type="button" class="btn btn-secondary" id="btnCancelDelete">Cancel</button>
-                <button type="button" class="btn btn-danger" id="btnConfirmDelete">Delete</button>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this image?</p>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="btnCancelDelete">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="btnConfirmDelete">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close">&times;</button>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="">
+            <div class="lightbox-info">
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxDate"></p>
             </div>
         </div>
     </div>

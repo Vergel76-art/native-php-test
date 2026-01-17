@@ -146,6 +146,44 @@ $(document).ready(function() {
         openModal('#deleteModal');
     });
 
+    // View Button Click
+    $(document).on('click', '.btn-view', function() {
+        const row = $(this).closest('tr');
+        openLightbox(row);
+    });
+
+    // Thumbnail Click - Open Lightbox
+    $(document).on('click', '.thumbnail', function() {
+        const row = $(this).closest('tr');
+        openLightbox(row);
+    });
+
+    // Title Click - Open Lightbox
+    $(document).on('click', '.clickable-title', function() {
+        const row = $(this).closest('tr');
+        openLightbox(row);
+    });
+
+    // Close Lightbox
+    $('.lightbox-close').on('click', function() {
+        closeLightbox();
+    });
+
+    // Close lightbox on overlay click
+    $('#lightbox').on('click', function(e) {
+        if (e.target === this) {
+            closeLightbox();
+        }
+    });
+
+    // Close lightbox on Escape key
+    $(document).on('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeLightbox();
+            closeModal();
+        }
+    });
+
     // Confirm Delete
     $('#btnConfirmDelete').on('click', function() {
         if (!deleteId) return;
@@ -207,12 +245,13 @@ $(document).ready(function() {
     function addTableRow(image) {
         const date = new Date(image.created_at).toLocaleDateString();
         const row = `
-            <tr data-id="${image.id}">
-                <td>${escapeHtml(image.title)}</td>
-                <td><img src="uploads/${image.filename}" alt="${escapeHtml(image.title)}" class="thumbnail"></td>
+            <tr data-id="${image.id}" data-filename="${escapeHtml(image.filename)}" data-date="${date}">
+                <td class="clickable-title">${escapeHtml(image.title)}</td>
+                <td><img src="uploads/${image.filename}" alt="${escapeHtml(image.title)}" class="thumbnail clickable"></td>
                 <td>${escapeHtml(image.filename)}</td>
                 <td>${date}</td>
                 <td class="actions">
+                    <button class="btn btn-primary btn-sm btn-view" data-id="${image.id}">View</button>
                     <button class="btn btn-secondary btn-sm btn-edit" data-id="${image.id}">Edit</button>
                     <button class="btn btn-danger btn-sm btn-delete" data-id="${image.id}">Delete</button>
                 </td>
@@ -270,5 +309,23 @@ $(document).ready(function() {
         const div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
+    }
+
+    function openLightbox(row) {
+        const title = row.find('.clickable-title').text();
+        const filename = row.data('filename');
+        const date = row.data('date');
+        const imageSrc = 'uploads/' + filename;
+
+        $('#lightboxImage').attr('src', imageSrc);
+        $('#lightboxTitle').text(title);
+        $('#lightboxDate').text('Uploaded: ' + date);
+        $('#lightbox').addClass('active');
+        $('body').css('overflow', 'hidden');
+    }
+
+    function closeLightbox() {
+        $('#lightbox').removeClass('active');
+        $('body').css('overflow', '');
     }
 });
